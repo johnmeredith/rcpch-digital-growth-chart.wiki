@@ -34,4 +34,44 @@ The system should also be designed with scalability in mind. As the number of pa
 
 Interoperability is a key requirement in health IT systems. By using openEHR and the RCPCH API, the system should be highly interoperable. However, care should be taken to ensure data is correctly mapped between the two systems and that any data transformations maintain the meaning and context of the original data.
 
-Overall, this architecture supports an open, patient-centric approach to managing child growth data, making it accessible and understandable
+Overall, this architecture supports an open, patient-centric approach to managing child growth data, making it accessible and understandable.
+
+**Sequence**
+classDiagram
+    Clinical_UI --|> BLL : Uses
+    BLL --|> RCPCH_API_Integration : Uses
+    RCPCH_API_Integration --|> RCPCH_API : Connects
+    BLL --|> DAL_Proxy : Uses
+    DAL_Proxy --|> openEHR : Connects
+    
+    class Clinical_UI {
+      +Enter patient data
+      +Request growth data
+    }
+    
+    class BLL {
+      +Query previous RCPCH data
+      +Update openEHR with new growth data
+    }
+
+    class RCPCH_API_Integration {
+      +Send request with patient data
+      +Forward response to BLL
+    }
+
+    class RCPCH_API {
+      +Process requests
+      +Provide growth data
+    }
+
+    class DAL_Proxy {
+      +Request previous RCPCH data
+      +Update EHR with new data
+    }
+
+    class openEHR {
+      +Store EHR data
+      +Respond with requested data
+    }
+
+
