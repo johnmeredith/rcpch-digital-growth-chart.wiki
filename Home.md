@@ -10,11 +10,11 @@ The DHCW implementation of the RCPCH (Royal College of Paediatrics and Child Hea
 
 1. **User Interface (UI)**: The UI is the top layer of the architecture where clinicians interact with the system. It should be designed to be intuitive and easy to use, supporting the input of child growth data (like weight, height, head circumference, etc.) and displaying the processed information returned by the RCPCH API.
 
-2. **Business Logic Layer**: This layer acts as the mediator between the UI and the underlying data layers. It communicates with the RCPCH API to retrieve the necessary child growth data and processes this data according to the business rules. This layer will include service components for handling the API requests and responses.
+2. **Business Logic Layer**: This layer acts as the mediator between the UI and the underlying data layers. It communicates with the RCPCH API to retrieve the necessary child growth data and processes this data according to the business rules. This layer will include service components for handling the API requests and responses. This has been implemented previously as the CDE Proxy.
 
 3. **RCPCH Digital Growth Chart API Integration**: This layer is responsible for communicating with the RCPCH API. It sends requests to the API with the necessary input parameters (like child's age, sex, measurements) and retrieves the corresponding growth data. This layer must be designed to handle potential API errors and maintain a secure connection to the API.
 
-4. **Data Access Layer (DAL)**: The DAL is where the system interacts with the openEHR backend. It communicates with openEHR using its RESTful API, to create, read, update, and delete (CRUD) the necessary EHR data. The DAL should also handle any necessary data transformations to ensure the data is compatible with openEHR.
+4. **Data Access Layer (DAL)**: The DAL is where the system interacts with the openEHR backend. It communicates with openEHR using its RESTful API, to create, read, update, and delete (CRUD) the necessary growth chart data. The DAL should also handle any necessary data transformations to ensure the data is compatible with openEHR. This has been implemented as combination of components in the CDE Proxy and Better Care platform.
 
 5. **openEHR System**: This layer is the underlying EHR system where the child growth data is stored and managed. It provides a secure and interoperable means of storing EHR data. The data should be structured according to openEHR's archetypes and templates to ensure the data is interoperable and can be understood by other openEHR systems.
 
