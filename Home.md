@@ -1,0 +1,37 @@
+The DHCW implementation of the RCPCH (Royal College of Paediatrics and Child Health) Digital Growth Chart API will persist data in the Clinical Data Engine (CDE), built on the openEHR specification.
+
+**Components:**
+
+- The RCPCH Digital Growth Chart API: This API provides growth data according to the UK-WHO growth charts, which are standard in the UK for assessing child growth. The API can return raw centile data or more processed data suitable for direct presentation.
+
+- openEHR: This is a standard for the representation, storage, retrieval, and exchange of health data in electronic health records (EHRs). openEHR offers a patient-centric approach, supporting the management of EHRs in a distributed, interoperable way.
+
+**Architecture Overview:**
+
+1. **User Interface (UI)**: The UI is the top layer of the architecture where clinicians interact with the system. It should be designed to be intuitive and easy to use, supporting the input of child growth data (like weight, height, head circumference, etc.) and displaying the processed information returned by the RCPCH API.
+
+2. **Business Logic Layer**: This layer acts as the mediator between the UI and the underlying data layers. It communicates with the RCPCH API to retrieve the necessary child growth data and processes this data according to the business rules. This layer will include service components for handling the API requests and responses.
+
+3. **RCPCH Digital Growth Chart API Integration**: This layer is responsible for communicating with the RCPCH API. It sends requests to the API with the necessary input parameters (like child's age, sex, measurements) and retrieves the corresponding growth data. This layer must be designed to handle potential API errors and maintain a secure connection to the API.
+
+4. **Data Access Layer (DAL)**: The DAL is where the system interacts with the openEHR backend. It communicates with openEHR using its RESTful API, to create, read, update, and delete (CRUD) the necessary EHR data. The DAL should also handle any necessary data transformations to ensure the data is compatible with openEHR.
+
+5. **openEHR System**: This layer is the underlying EHR system where the child growth data is stored and managed. It provides a secure and interoperable means of storing EHR data. The data should be structured according to openEHR's archetypes and templates to ensure the data is interoperable and can be understood by other openEHR systems.
+
+**Security Considerations:**
+
+Given the sensitive nature of health data, the system should be designed with strong security measures in mind. These might include:
+
+- Using HTTPS for all communications to ensure the data is encrypted in transit.
+- Implementing strong authentication and access control measures to ensure only authorised individuals can access the data.
+- Ensuring the RCPCH API and openEHR system are secure and comply with relevant data protection regulations.
+
+**Scalability Considerations:**
+
+The system should also be designed with scalability in mind. As the number of patients and amount of data grows, the system should be able to handle the increased load. This might involve using load balancing techniques, optimising database queries, or using cloud-based infrastructure to easily scale the system as required.
+
+**Interoperability Considerations:**
+
+Interoperability is a key requirement in health IT systems. By using openEHR and the RCPCH API, the system should be highly interoperable. However, care should be taken to ensure data is correctly mapped between the two systems and that any data transformations maintain the meaning and context of the original data.
+
+Overall, this architecture supports an open, patient-centric approach to managing child growth data, making it accessible and understandable
