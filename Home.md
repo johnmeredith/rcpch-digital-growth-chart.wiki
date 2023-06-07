@@ -37,41 +37,4 @@ Interoperability is a key requirement in health IT systems. By using openEHR and
 Overall, this architecture supports an open, patient-centric approach to managing child growth data, making it accessible and understandable.
 
 **Sequence**
-classDiagram
-    Clinical_UI --|> BLL : Uses
-    BLL --|> RCPCH_API_Integration : Uses
-    RCPCH_API_Integration --|> RCPCH_API : Connects
-    BLL --|> DAL_Proxy : Uses
-    DAL_Proxy --|> openEHR : Connects
-    
-    class Clinical_UI {
-      +Enter patient data
-      +Request growth data
-    }
-    
-    class BLL {
-      +Query previous RCPCH data
-      +Update openEHR with new growth data
-    }
-
-    class RCPCH_API_Integration {
-      +Send request with patient data
-      +Forward response to BLL
-    }
-
-    class RCPCH_API {
-      +Process requests
-      +Provide growth data
-    }
-
-    class DAL_Proxy {
-      +Request previous RCPCH data
-      +Update EHR with new data
-    }
-
-    class openEHR {
-      +Store EHR data
-      +Respond with requested data
-    }
-
-
+![]([![](https://mermaid.ink/img/pako:eNqNU8tuwjAQ_BVrrw0IQlqaHCpRoAKJShTEpYqErGQLloKd2g6PUv69zqOQAH3kkGS9uzM7Y-0eAhEieBBEVKkeowtJVz4n5ulGjLOARvPZkNRqnw_kcTQiHpkpVHlBGmeJSXfcHcw74-F8yDUaBM0Er5Rer6g2m4au4BwDfY7f64zmYym2uwrm6TQrEjHy_mBygZK_M3kVSfs8QchN34wkSWxmQq5JSDU9pib4nqDSZCHFRi9LucMleDruCfQlQbkjscQ1E4nKVVaxZ7EJ8Tj3hhkCjpurXGWe616emKfIQyKLwTPUq9KehNxQmVaqWHCFRItUwu-UJRpjfYAmVzCpcmLNQvxTx-n-9hd-_8O3imc_kny7W7JHC5l3n910akOYQxaaMKwCgwUrlCvKQrMwGaIPeokr9MEzvxwTLWnkg88PppQmWkx3PABPywQtSLK5ixUD741GypzGlL8KUYnB28MWPMeuN1yn6dy7LddtOa07C3bg2Y123W447Wbz9t5uOW7bPljwkSE0LcCQGXnPxUqnn8MX2oU1YA?type=png)](https://mermaid.live/edit#pako:eNqNU8tuwjAQ_BVrrw0IQlqaHCpRoAKJShTEpYqErGQLloKd2g6PUv69zqOQAH3kkGS9uzM7Y-0eAhEieBBEVKkeowtJVz4n5ulGjLOARvPZkNRqnw_kcTQiHpkpVHlBGmeJSXfcHcw74-F8yDUaBM0Er5Rer6g2m4au4BwDfY7f64zmYym2uwrm6TQrEjHy_mBygZK_M3kVSfs8QchN34wkSWxmQq5JSDU9pib4nqDSZCHFRi9LucMleDruCfQlQbkjscQ1E4nKVVaxZ7EJ8Tj3hhkCjpurXGWe616emKfIQyKLwTPUq9KehNxQmVaqWHCFRItUwu-UJRpjfYAmVzCpcmLNQvxTx-n-9hd-_8O3imc_kny7W7JHC5l3n910akOYQxaaMKwCgwUrlCvKQrMwGaIPeokr9MEzvxwTLWnkg88PppQmWkx3PABPywQtSLK5ixUD741GypzGlL8KUYnB28MWPMeuN1yn6dy7LddtOa07C3bg2Y123W447Wbz9t5uOW7bPljwkSE0LcCQGXnPxUqnn8MX2oU1YA))
