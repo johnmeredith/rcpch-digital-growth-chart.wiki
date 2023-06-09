@@ -2,13 +2,15 @@ The DHCW implementation of the RCPCH (Royal College of Paediatrics and Child Hea
 
 **Use Cases:**
 
-![Use Case Diagram](https://www.plantuml.com/plantuml/svg/bP51ImCn48Nl-ok6dlJGF-11MhUBBIWi5K_Imn27D9YTBCaiTX7_kqrNMaRSXLvVtfVtyh98Wb6wnXSjcW-q1BFIEsA19-mfpk2h07WxIkmCUdZTx8hlY_MXIuuf9MM-YC4wCnmfQbblu1aPBJL_WvQjiqIW7GfUeQ12JiBIc7CDk3dNFPrLR1qJr34S-jjTHa9BNAstyD8deKPTNns48gFF5Nu3jcLThc7bh9EZ_XZ3f-oXt6EKRCgqsWVcy_kn4VwNCt7zEwu5XXJzzEb68vyneW_Cz5ZJUMh5EwXz47L3iI1-xnh_0m00)
+TBD
 
 **Components:**
 
 - The RCPCH Digital Growth Chart API: This API provides growth data according to the UK-WHO growth charts, which are standard in the UK for assessing child growth. The API can return raw centile data or more processed data suitable for direct presentation.
 
 - openEHR: This is a standard for the representation, storage, retrieval, and exchange of health data in electronic health records (EHRs). openEHR offers a patient-centric approach, supporting the management of EHRs in a distributed, interoperable way.
+
+![Component Diagram](https://www.plantuml.com/plantuml/svg/bP51ImCn48Nl-ok6dlJGF-11MhUBBIWi5K_Imn27D9YTBCaiTX7_kqrNMaRSXLvVtfVtyh98Wb6wnXSjcW-q1BFIEsA19-mfpk2h07WxIkmCUdZTx8hlY_MXIuuf9MM-YC4wCnmfQbblu1aPBJL_WvQjiqIW7GfUeQ12JiBIc7CDk3dNFPrLR1qJr34S-jjTHa9BNAstyD8deKPTNns48gFF5Nu3jcLThc7bh9EZ_XZ3f-oXt6EKRCgqsWVcy_kn4VwNCt7zEwu5XXJzzEb68vyneW_Cz5ZJUMh5EwXz47L3iI1-xnh_0m00)
 
 **Architecture Overview:**
 
@@ -41,6 +43,34 @@ Interoperability is a key requirement in health IT systems. By using openEHR and
 Overall, this architecture supports an open, patient-centric approach to managing child growth data, making it accessible and understandable.
 
 **Sequence**
+
+<!--
+@startuml
+package "Client Layer" {
+  [Clinical UI]
+}
+package "Business Layer" {
+  [Business Logic Layer]
+}
+package "API Management Layer" {
+  [Apigee API Management]
+}
+package "Data Layer" {
+  [Data Access Layer (Clinical Data Engine Proxy)]
+  [openEHR System]
+}
+package "External API" {
+  [RCPCH Digital Growth Chart API]
+}
+[Clinical UI] --> [Business Logic Layer]
+[Business Logic Layer] --> [Data Access Layer (Clinical Data Engine Proxy)]
+[Data Access Layer (Clinical Data Engine Proxy)] --> [openEHR System]
+[Business Logic Layer] --> [Apigee API Management]
+[Apigee API Management] --> [RCPCH Digital Growth Chart API]
+[Business Logic Layer] --> [Clinical UI] : Plot Growth Chart
+@enduml
+-->
+
 
 [![](https://mermaid.ink/img/pako:eNqFVNuO2jAQ_RXLT6zEbrmkZfHDSixsu0hUokG8VEjISgawBDb1pWyK-PeOk5CEDezygBzPnDNnLp4jjVQMlFEDfxzICEaCrzXfLSTB355rKyKx59KS4VZIEfHtcj4m3BSfpDEf39W9nycT7_XsjJBgDJmotYjIhCeg687hcDp8XQ6m4-VYWsDwVijp4amBoIFUDB_gS8xIrIVFdT-0OtgNGW7Q3RPVwaPBZDnV6i3x4BG3nAyiKJXsxZJGaruSodqDfHkNPep8nCXGQl667L9StPunJywKIy-YiUYmKwBZYh_wCwl99Y0l60yuv80IEILAQiMjvxzopIi4Ukil4a9Q7px5iS1QyJADWBHpJir3vL8MG4LZK2mANK4ACaqQKj3evQ99TjsE67QkH6OrOV8dCkZmIGOi8yQOAotVLWVGcBVapWTku9IHrksmq8phe0fyqZa8MqmYWgNvaUmLUqrIOVDG7SdTm4WwFO_2GBKKuUi1SDjU9VwdinmGvkCmrWlgbyIN3ujvNEQK5YqVb1jRykrfPxse47K3hbQrLrZOw82BGcsYXw4GrmPKcqBz5YkViRTLCdfIHPtJm3QHesdFjJvu6OELajewgwVleJTgrObbBV3IE7pyZ9UskRFlVjto0qy2-WKkbMW3Bm9xCfxW6uKbsiN9oyzoPLT6QTt47Hf7_W7Q_dakCWWdVu-h0wp67fbXx0436Pc6pyb9lzK0mxRiYZX-me3idCWf_gMwNtnZ?type=png)](https://mermaid.live/edit#pako:eNqFVNuO2jAQ_RXLT6zEbrmkZfHDSixsu0hUokG8VEjISgawBDb1pWyK-PeOk5CEDezygBzPnDNnLp4jjVQMlFEDfxzICEaCrzXfLSTB355rKyKx59KS4VZIEfHtcj4m3BSfpDEf39W9nycT7_XsjJBgDJmotYjIhCeg687hcDp8XQ6m4-VYWsDwVijp4amBoIFUDB_gS8xIrIVFdT-0OtgNGW7Q3RPVwaPBZDnV6i3x4BG3nAyiKJXsxZJGaruSodqDfHkNPep8nCXGQl667L9StPunJywKIy-YiUYmKwBZYh_wCwl99Y0l60yuv80IEILAQiMjvxzopIi4Ukil4a9Q7px5iS1QyJADWBHpJir3vL8MG4LZK2mANK4ACaqQKj3evQ99TjsE67QkH6OrOV8dCkZmIGOi8yQOAotVLWVGcBVapWTku9IHrksmq8phe0fyqZa8MqmYWgNvaUmLUqrIOVDG7SdTm4WwFO_2GBKKuUi1SDjU9VwdinmGvkCmrWlgbyIN3ujvNEQK5YqVb1jRykrfPxse47K3hbQrLrZOw82BGcsYXw4GrmPKcqBz5YkViRTLCdfIHPtJm3QHesdFjJvu6OELajewgwVleJTgrObbBV3IE7pyZ9UskRFlVjto0qy2-WKkbMW3Bm9xCfxW6uKbsiN9oyzoPLT6QTt47Hf7_W7Q_dakCWWdVu-h0wp67fbXx0436Pc6pyb9lzK0mxRiYZX-me3idCWf_gMwNtnZ)
 
