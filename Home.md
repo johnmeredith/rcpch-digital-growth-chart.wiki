@@ -122,3 +122,6 @@ B --> C: Present Growth Chart
 @enduml
 ```
 </details>
+
+**Notes**
+Centile chart coordinates will rarely change. Therefore it is anticipated that consuming applications will cache this locally. There is also the potential for the coordinates to be included as part of the openEHR archetype per plot / protocol.
