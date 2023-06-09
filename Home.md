@@ -10,7 +10,7 @@ TBD
 
 - openEHR: This is a standard for the representation, storage, retrieval, and exchange of health data in electronic health records (EHRs). openEHR offers a patient-centric approach, supporting the management of EHRs in a distributed, interoperable way.
 
-```
+```{toggle}
 @startuml
 package "Client Layer" {
   [Clinical UI]
