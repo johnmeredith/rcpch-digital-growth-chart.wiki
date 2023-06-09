@@ -85,6 +85,7 @@ Overall, this architecture supports an open, patient-centric approach to managin
 
 <details>
 <summary>Diagram code</summary>
+
 ```
 @startuml
 participant "Clinical UI" as C
