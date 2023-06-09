@@ -58,7 +58,7 @@ package "External API" {
 
 6. **External API - RCPCH Digital Growth Chart API**: This API receives new patient data and chart coordinate requests from the Apigee API Management and returns the corresponding growth data and chart coordinates.
 
-This architecture leverages an open approach, implementing data persistence in the openEHR system and using the RCPCH Digital Growth Chart API for growth data. This combination enables the creation of a growth chart based on either previous or new patient data, fostering interoperability within the NHS.
+This architecture leverages an open approach, implementing data persistence in the openEHR system and using the RCPCH Digital Growth Chart API for growth data calculation. This combination enables the creation of a growth chart based on either previous or augmented patient data, fostering interoperability with open, standards based APIs.
 
 
 **Security Considerations:**
@@ -67,15 +67,17 @@ Given the sensitive nature of health data, the system should be designed with st
 
 - Using HTTPS for all communications to ensure the data is encrypted in transit.
 - Implementing strong authentication and access control measures to ensure only authorised individuals can access the data.
-- Ensuring the RCPCH API and openEHR system are secure and comply with relevant data protection regulations.
+- Ensuring the RCPCH API and openEHR system are secure and comply with relevant data protection regulations. Internal DHCW component traffic will utilise the API Managment gateway.
 
 **Scalability Considerations:**
 
 The system should also be designed with scalability in mind. As the number of patients and amount of data grows, the system should be able to handle the increased load. This might involve using load balancing techniques, optimising database queries, or using cloud-based infrastructure to easily scale the system as required.
 
+NOTE: Add some detail on the number of records over time.
+
 **Interoperability Considerations:**
 
-Interoperability is a key requirement in health IT systems. By using openEHR and the RCPCH API, the system should be highly interoperable. However, care should be taken to ensure data is correctly mapped between the two systems and that any data transformations maintain the meaning and context of the original data.
+Interoperability is a key requirement in health IT systems. By using openEHR and the RCPCH API, the system should be highly interoperable. However, care should be taken to ensure data is correctly mapped between the two systems and that any data transformations maintain the meaning and context of the original data. This is the resposbility of the Business Logic Layer that may be encapsulated within an application (e.g. WCP).
 
 Overall, this architecture supports an open, patient-centric approach to managing child growth data, making it accessible and understandable.
 
