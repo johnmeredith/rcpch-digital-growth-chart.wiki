@@ -1,4 +1,4 @@
-The DHCW implementation of the RCPCH (Royal College of Paediatrics and Child Health) [Digital Growth Chart API]([Digital Growth Charts API demo]([Digital Growth Charts API demo](https://growth.rcpch.ac.uk/)) will persist data in the Clinical Data Engine (CDE), built on the openEHR specification.
+The DHCW implementation of the RCPCH (Royal College of Paediatrics and Child Health) [Digital Growth Charts API demo](https://growth.rcpch.ac.uk/) will persist data in the Clinical Data Engine (CDE), built on the openEHR specification.
 
 ## Use Cases
 
