@@ -4,7 +4,7 @@ The DHCW implementation of the RCPCH (Royal College of Paediatrics and Child Hea
 
 <div hidden>
 ```plantuml
-@startuml
+@startuml usecase
 
 left to right direction
 actor Clinician as "Clinician (UI)"
@@ -41,6 +41,7 @@ RequestCoordinates -- RCPCH_API
 
 @enduml
 <div>
+![](firstDiagram.svg)
 
 
 **Components:**
