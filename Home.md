@@ -1,14 +1,15 @@
 The DHCW implementation of the RCPCH (Royal College of Paediatrics and Child Health) Digital Growth Chart API will persist data in the Clinical Data Engine (CDE), built on the openEHR specification.
 
-**Use Cases:**
+## Use Cases
 
 TBD
 
-**Components:**
+## Components
 
 - The RCPCH Digital Growth Chart API: This API provides growth data according to the UK-WHO growth charts, which are standard in the UK for assessing child growth. The API can return raw centile data or more processed data suitable for direct presentation.
 
 - openEHR: This is a standard for the representation, storage, retrieval, and exchange of health data in electronic health records (EHRs). openEHR offers a patient-centric approach, supporting the management of EHRs in a distributed, interoperable way.
+
 <!--
 @startuml
 package "Client Layer" {
@@ -37,8 +38,6 @@ package "External API" {
 -->
 
 ![Component Diagram](https://www.plantuml.com/plantuml/svg/bP51ImCn48Nl-ok6dlJGF-11MhUBBIWi5K_Imn27D9YTBCaiTX7_kqrNMaRSXLvVtfVtyh98Wb6wnXSjcW-q1BFIEsA19-mfpk2h07WxIkmCUdZTx8hlY_MXIuuf9MM-YC4wCnmfQbblu1aPBJL_WvQjiqIW7GfUeQ12JiBIc7CDk3dNFPrLR1qJr34S-jjTHa9BNAstyD8deKPTNns48gFF5Nu3jcLThc7bh9EZ_XZ3f-oXt6EKRCgqsWVcy_kn4VwNCt7zEwu5XXJzzEb68vyneW_Cz5ZJUMh5EwXz47L3iI1-xnh_0m00)
-
-**Architecture Overview:**
 
 ## Architecture Overview
 
