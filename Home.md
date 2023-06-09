@@ -40,7 +40,7 @@ package "External API" {
 [Business Logic Layer] --> [Clinical UI] : Plot Growth Chart
 @enduml
 ```
-<details>
+</details>
 
 ![Component Diagram](https://www.plantuml.com/plantuml/svg/bP51ImCn48Nl-ok6dlJGF-11MhUBBIWi5K_Imn27D9YTBCaiTX7_kqrNMaRSXLvVtfVtyh98Wb6wnXSjcW-q1BFIEsA19-mfpk2h07WxIkmCUdZTx8hlY_MXIuuf9MM-YC4wCnmfQbblu1aPBJL_WvQjiqIW7GfUeQ12JiBIc7CDk3dNFPrLR1qJr34S-jjTHa9BNAstyD8deKPTNns48gFF5Nu3jcLThc7bh9EZ_XZ3f-oXt6EKRCgqsWVcy_kn4VwNCt7zEwu5XXJzzEb68vyneW_Cz5ZJUMh5EwXz47L3iI1-xnh_0m00)
 
