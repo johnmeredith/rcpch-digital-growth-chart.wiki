@@ -3,7 +3,8 @@ The DHCW implementation of the RCPCH (Royal College of Paediatrics and Child Hea
 **Use Cases:**
 
 <div hidden>
-```plantuml
+```
+plantuml
 @startuml usecase
 
 left to right direction
@@ -40,8 +41,10 @@ ProcessData -- openEHR
 RequestCoordinates -- RCPCH_API
 
 @enduml
+```
 <div>
-![](firstDiagram.svg)
+
+![](usecase.svg)
 
 
 **Components:**
