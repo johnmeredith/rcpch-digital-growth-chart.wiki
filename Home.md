@@ -83,7 +83,7 @@ Overall, this architecture supports an open, patient-centric approach to managin
 
 ## Sequence
 
-![Sequence](https://www.plantuml.com/plantuml/svg/VP91Rjim44NtEiL7LkqY5z2YY4IvJG0tLXNa08GyiOdIf4gEelZsfUWI20Mf6nlGV_Dd_WmVF4l7uqKNG_XNlHgaOTm9hOpgfSRhqnsaXyZbUlJAaFVOsvFgiPTNSlXIx_TV8rtdT3Me4n6gzWa_fP4dkf3X25Ovs8bMFCvS5BjSR2HBL7qVsgQ6ejcXTVRZUclRv0Ls8BDxxF1ozKoNI1oAGk3-6-eIEyFaq4fM5E3PlAXdgIdnQoHt3SRqhkpeSPig4irC74fqn4xHEwr2KlFQT-m-b6TV0C01ztEhQ3GwiuP7BlIxJViw72KJmeOnAJvl5jJup6VnjWj9UyAp_U_GoRigyKBcY6UQClT8L3FHbVXktIJT1jJ5J5NAZX_EJdpEJ5OpHxSbd4wMPleyEblyUm8HJRThoVcGQK7dPwdwtyPEceudIZoPdc3VbcMXRr4Z1VepacU8itJXrrftL4Oo-MAvc4I-MRT2BpQqGcpjQ0LDBwBLbjFw8ZKhGH91SkJ9BDI7a6oywBy0)
+![Sequence](https://www.plantuml.com/plantuml/svg/XPJDRfmm58NtFCLHLkqYBy2Y2Z_J9j8qGudo01RSC5OPczgN4Dw-nYEFwieeAoJETuxlkKOyM1Q6vykOJUufEpa9nRYhHgba9qQyFjr1M5InNCvMAh8MHpt83aUnai6NydZywkaofej93aGecYVy54eCT2757YnYiAsQwd7ZlDZ6OYrOeEWwiZOSU9lIQmSrI4LeZFvOhtFKSOAUI1qUMxoibkdYYLEMLRZ_XZ9tTYQ3Hh0anJunApUfpl5h9hEwO7gNUhRmOrw9UYDEELfY8-cTaf0OEVKUXmzfsMO0SCBzTfGFcerAuPvpvrsdVPrwmGItSYoIpxk64l_oKRrz8usMyAm_6zfd5pbUIFLufYLAzqIn4MsExzeimkn0hUzKtBh_C7hXSnIIxkpI0XpthGCRvEei3AFIbqbRoL8hpuRB-uIDBwZeVYkzZDGF58pwRTzBgi_qn6ZfpqoMRuGslLJE76zodqfjCz1lsgGSYTMcgRq59_2jJlYacb5pL7nJd5GvoP0bzP_wuCpRZ-Ol)
 
 <details>
 <summary>Diagram code</summary>
@@ -109,14 +109,16 @@ else No Previous RCPCH Data Exists
     A -> R: Forward New Patient Data
     R --> A: Return Growth Data
     A --> B: Update BLL with New Growth Data
-    B -> D: Send New RCPCH Data to openEHR
-    D -> O: Persist New RCPCH Data
-    O --> D: Acknowledge Persistence of New RCPCH Data
+    B -> D: Update Growth Chart Composition
+    D -> O: Update Growth Chart Composition
+    O --> D: Acknowledge Update of Growth Chart Composition
 end
-B -> A: Request Chart Coordinates
-A -> R: Forward Request for Chart Coordinates
-R --> A: Return Chart Coordinates
-A --> B: Update BLL with Chart Coordinates
+opt Request Chart Coordinates
+    B -> A: Request Chart Coordinates
+    A -> R: Forward Request for Chart Coordinates
+    R --> A: Return Chart Coordinates
+    A --> B: Update BLL with Chart Coordinates
+end
 B -> B: Plot Growth Chart
 B --> C: Present Growth Chart
 @enduml
