@@ -1,51 +1,7 @@
 The DHCW implementation of the RCPCH (Royal College of Paediatrics and Child Health) Digital Growth Chart API will persist data in the Clinical Data Engine (CDE), built on the openEHR specification.
 
 **Use Cases:**
-
-<div hidden>
-```
-plantuml
-@startuml usecase
-
-left to right direction
-actor Clinician as "Clinician (UI)"
-actor openEHR as "openEHR System"
-actor RCPCH_API as "RCPCH Digital Growth Chart API"
-
-rectangle "Clinical UI" as system {
-    (Enter Patient Data) as EnterData
-    (Request Growth Data) as RequestData
-    (Plot Growth Chart) as PlotChart
-}
-
-rectangle "Business Logic Layer" as BLL {
-    (Forward Request to openEHR) as ForwardRequest
-    (Process Growth Data) as ProcessData
-    (Request Chart Coordinates) as RequestCoordinates
-}
-
-Clinician -- EnterData
-Clinician -- RequestData
-Clinician -- PlotChart
-
-EnterData -- BLL : Requests>>Processing
-RequestData -- BLL : Requests>>Processing
-PlotChart -- BLL : Receives<<Data
-
-BLL -- ForwardRequest
-BLL -- ProcessData
-BLL -- RequestCoordinates
-
-ForwardRequest -- openEHR
-ProcessData -- openEHR
-RequestCoordinates -- RCPCH_API
-
-@enduml
-```
-<div>
-
-![](usecase.svg)
-
+![Use Case Diagram](//www.plantuml.com/plantuml/png/bP51ImCn48Nl-ok6dlJGF-11MhUBBIWi5K_Imn27D9YTBCaiTX7_kqrNMaRSXLvVtfVtyh98Wb6wnXSjcW-q1BFIEsA19-mfpk2h07WxIkmCUdZTx8hlY_MXIuuf9MM-YC4wCnmfQbblu1aPBJL_WvQjiqIW7GfUeQ12JiBIc7CDk3dNFPrLR1qJr34S-jjTHa9BNAstyD8deKPTNns48gFF5Nu3jcLThc7bh9EZ_XZ3f-oXt6EKRCgqsWVcy_kn4VwNCt7zEwu5XXJzzEb68vyneW_Cz5ZJUMh5EwXz47L3iI1-xnh_0m00)
 
 **Components:**
 
