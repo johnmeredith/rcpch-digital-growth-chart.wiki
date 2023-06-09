@@ -79,7 +79,7 @@ Interoperability is a key requirement in health IT systems. By using openEHR and
 
 Overall, this architecture supports an open, patient-centric approach to managing child growth data, making it accessible and understandable.
 
-**Sequence**
+## Sequence
 
 [![](https://www.plantuml.com/plantuml/svg/VPB1Rfmm48RlFCKef_QG5-1GnS2sYKIpb2WFOC64jMfiQWzXUViQKw_M2Ce19Fvl_fb_x2TBtD3OosHmNz68WIk2XrmA9HekuVtb0RY5F9QpqGg5raAfEz50oMSqy2Khow-UpcAQ3Q9315Qzm4-kU8SzAl8WYy4wh_BdXVDY7Oi59mwiQLpRqF0sfTTEgXCAeJBwEgzp5B637b2TdcjucorXxubpakJm-0sor9KJ6gWu2LJa7PDiaOeKVerePcUCdqAF5jOnFL4in3c56ia8_CHTY4lQ-m-dgx1a4t3F6HxNLiveD6eFzvphjqxxFhIS4DpAOH9qEIp8u9wFuXqNehG8h_g_GmTlbi8RgXPUSOhSFS4MeaxXkpOJDmTGxJEnM_OVHazqYKnsCtktBHoEBCnqFpff-7S5F1hEha9ZNQOD7HyBQtuhFKbiEmmygWP1VspBNDyaWn3epuZEERzmuzvQcrOeJcYJxM82-Q7D3htPq0vnjACTDDo8IchowmlKeZWfTv91YsgZFhbaOo__0W00)
 
