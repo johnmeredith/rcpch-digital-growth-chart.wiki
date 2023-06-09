@@ -52,7 +52,7 @@ package "External API" {
 
 3. **API Management Layer - Apigee API Management**: This layer is an API gateway that forwards new patient data and chart coordinate requests from the BLL to the RCPCH API. It also updates the BLL with the new growth data and chart coordinates returned by the RCPCH API.
 
-4. **Data Layer - Data Access Layer (Clinical Data Engine Proxy)**: This layer communicates with the openEHR system. It queries the openEHR system for any previous RCPCH data upon the BLL's request, retrieves this data if it exists, and updates the BLL. If no previous RCPCH data exists, it sends new RCPCH data from the BLL to the openEHR system for persistence.
+4. **Data Access Layer - Clinical Data Engine Proxy**: This layer communicates with the openEHR system. It queries the openEHR system for any previous RCPCH data upon the BLL's request, retrieves this data if it exists, and updates the BLL. If no previous RCPCH data exists, it sends new RCPCH data from the BLL to the openEHR system for persistence.
 
 5. **Data Layer - openEHR System**: This is the data repository. It returns any previous RCPCH data to the Data Access Layer upon request and acknowledges the persistence of new RCPCH data sent by the Data Access Layer.
 
