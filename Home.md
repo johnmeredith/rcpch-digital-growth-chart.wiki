@@ -83,4 +83,39 @@ Overall, this architecture supports an open, patient-centric approach to managin
 
 [![](https://www.plantuml.com/plantuml/svg/VPB1Rfmm48RlFCKef_QG5-1GnS2sYKIpb2WFOC64jMfiQWzXUViQKw_M2Ce19Fvl_fb_x2TBtD3OosHmNz68WIk2XrmA9HekuVtb0RY5F9QpqGg5raAfEz50oMSqy2Khow-UpcAQ3Q9315Qzm4-kU8SzAl8WYy4wh_BdXVDY7Oi59mwiQLpRqF0sfTTEgXCAeJBwEgzp5B637b2TdcjucorXxubpakJm-0sor9KJ6gWu2LJa7PDiaOeKVerePcUCdqAF5jOnFL4in3c56ia8_CHTY4lQ-m-dgx1a4t3F6HxNLiveD6eFzvphjqxxFhIS4DpAOH9qEIp8u9wFuXqNehG8h_g_GmTlbi8RgXPUSOhSFS4MeaxXkpOJDmTGxJEnM_OVHazqYKnsCtktBHoEBCnqFpff-7S5F1hEha9ZNQOD7HyBQtuhFKbiEmmygWP1VspBNDyaWn3epuZEERzmuzvQcrOeJcYJxM82-Q7D3htPq0vnjACTDDo8IchowmlKeZWfTv91YsgZFhbaOo__0W00)
 
+<details>
+<summary>Diagram code</summary>
+```
+@startuml
+participant "Clinical UI" as C
+participant "Business Logic Layer (BLL)" as B
+participant "Apigee API Management" as A
+participant "RCPCH API" as R
+participant "Data Access Layer (Clinical Data Engine Proxy)" as D
+participant "openEHR System" as O
 
+C -> B: Enter Patient Data
+B -> D: Query Previous RCPCH Data
+D -> O: Retrieve Previous RCPCH Data
+alt Previous RCPCH Data Exists
+    O --> D: Return Previous RCPCH Data
+    D --> B: Update BLL with Previous RCPCH Data
+    B -> B: Update Patient Data with Previous RCPCH Data
+else No Previous RCPCH Data Exists
+    B -> A: Send New Patient Data
+    A -> R: Forward New Patient Data
+    R --> A: Return Growth Data
+    A --> B: Update BLL with New Growth Data
+    B -> D: Send New RCPCH Data to openEHR
+    D -> O: Persist New RCPCH Data
+    O --> D: Acknowledge Persistence of New RCPCH Data
+end
+B -> A: Request Chart Coordinates
+A -> R: Forward Request for Chart Coordinates
+R --> A: Return Chart Coordinates
+A --> B: Update BLL with Chart Coordinates
+B -> B: Plot Growth Chart
+B --> C: Present Growth Chart
+@enduml
+```
+</details>
