@@ -4,6 +4,8 @@ The DHCW implementation of the RCPCH (Royal College of Paediatrics and Child Hea
 
 TBD
 
+![Use Case Diagram](www.plantuml.com/plantuml/png/XP51Rnen48Nl_XNJlVIKAC0fFLG1bwIH4e4WgPJZr3jPh1XxDRQBeYh_lJQmOC5MEO3izvw-VUEvyG4vnBKHN-7MiI88AmA3xou620v-4xIE0wCEmj3hLcFTh0BKcaa5xQmGNsfwrPPWB9zc2pbxc2tW8MSc9jB1NBuidwQFXNl7HFPWFo-dSfn-H_-5Z74R8VoRjYqohi67TqFfdxNAbKiBLN0CVmN01DLRmoxQMZhZk2YLJSSrySwOc9GK7oKbUbBegPTJ5loSbDy6RMDwMULR_0-r6qWQRRNIQFVtQYUWWN7RcdJ82wW0FNH6qeKuVhswOxS9Av2hjEOgbpaCMKrj88PvOf0Dy0C3RadFSb2cVcdQG4dn-zImJDrdLiiKkcY16ucFibBl370RhSe7Vr8oSs2PPiU606qD2qhxfpzezlJhi_ISdIBljMswUQxAp7X-3uzeiQ5rchkB34vABkHS_eIKBVkSl2T8D2gQxG0TPvWvXxN1nSNth9ufmpDb94GARY_bBbEqHnkTQQAux8dNFThWgaySz8b38R85bvUxAtm3RPM9DNbnGxQEQ_CF)
+
 ## Components
 
 - The [RCPCH Digital Growth Chart API](https://growth.rcpch.ac.uk/integrator/getting-started/): This API provides growth data according to the UK-WHO growth charts, which are standard in the UK for assessing child growth. The API can return raw centile data or more processed data suitable for direct presentation.
