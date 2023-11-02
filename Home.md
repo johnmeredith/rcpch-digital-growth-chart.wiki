@@ -105,7 +105,7 @@ UC11 ..> UC12 : includes
 
 - openEHR: This is a standard for the representation, storage, retrieval, and exchange of health data in electronic health records (EHRs). openEHR offers a patient-centric approach, supporting the management of EHRs in a distributed, interoperable way.
 
-![Component Diagram](https://www.plantuml.com/plantuml/svg/ZPDFQy904CNl-HI3f_OGl7ie_b6ga4Amz5Ho699fNAgxwUwaLehVlQC9Ao7DjZUPj-_DpyTawXWjruTzL67-ZYN1ABNaI3EoCXeIF94TmNS4yBhOAwrotCFB9eFhO2TUwBnFcvJi8izhfpGv1uafLTv4mTqyIUulSYynjghSSVmGp8K9r8vStroOenPlQAbu9R1mOqivgKzoK21ZcFIVM6rqapZEZR65qiW2UevkpSxI3JoXbjy7IMZNn32hL4a4NRNj_5VjZtPz6qFsVX6MFcfotCLT8YFCyboMU5PV-bLSwLBfQtoBEoHdCFXdF6t8FO4tOuzeYm2gPpGLwTLw2yydntHeoRh3B0JhYNekc80ijuhSkAuAvFQ4EYYhBoQh9LMI88Rj8bsiOQbAnJ9xjER8EsWkwLPR-54MwivVPpXZwFZFqLIcylt_0000)
+![Component Diagram](https://www.plantuml.com/plantuml/svg/ZPDFJy904CNl_HIJdk3GSETW-0CHaffKZ2V3OR8ToqQwMtUt8Z5yTsTRAbOeU2Epx_rcvdKOMOV6bVasA52yOKOG9eOiAOTEQWKnxic4y1K0l4otKac1MtXUhg4gRDWBBNrIKzR-UL9QgSXQY7KcHOs2tYIE-_xvZ1WPcMrST7UL2qCeBTbpSwftYhtNchANWQaT618aFyX2YWvlJFhliJow9Ww4rYQL2XqFUWXEoOwJ9JoWujyv4rhPZWkP4K5RSIl5Pkik-_d2XjvBiguzrWmTmbW8RjBWVxAjtkOgun7wzQW0GkU5LjoWRVNDUmALhfoiHWiDn-jg2gl-GdH1QhvOmTFUEiehtx7anxo8W8YtRdn321zBCfBtGvL2MQJeZXyt3BgYQQAxZ1_2gpOxDEclo4w1pJyT6SNfU6a4gsaoNS1CPj9nxTxedTj0VImiE7xWww9rzmsS3l0Me-E-3y68g_mN_mO0)
 
 <details>
 
@@ -123,20 +123,18 @@ package "Presentation Layer" {
   [Business Logic Layer (BLL)] -right-> [Chart Presentation Package] : sends data/coordinates
 }
 
-package "API Management Layer - Apigee API Management" {
+package "API Management Layer" {
   [Apigee API Management]
   [Business Logic Layer (BLL)] -down-> [Apigee API Management] : sends/receives requests
 }
 
-package "Data Access Layer - Clinical Data Engine API" {
-  [Clinical Data Engine API] 
-  [Apigee API Management] -down-> [Clinical Data Engine API] : forwards requests
+package "Data Access Layer (Clinical Data Engine)" {
+    component "Data Access API (canonical)" as ClinicalDataEngineAPI
+    component "openEHR System" as openEHR
 }
 
-package "Data Layer - openEHR System" {
-  [openEHR System]
-  [Clinical Data Engine API] -down-> [openEHR System] : queries/updates data
-}
+ClinicalDataEngineAPI --> openEHR : "Queries and updates data"
+[Apigee API Management] -down-> ClinicalDataEngineAPI : forwards requests
 
 package "External API - RCPCH Digital Growth Chart API" {
   [RCPCH Digital Growth Chart API]
