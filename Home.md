@@ -6,6 +6,73 @@ The DHCW implementation of the RCPCH (Royal College of Paediatrics and Child Hea
 
 ![Use Case Diagram](https://www.plantuml.com/plantuml/svg/XP51Rnen48Nl_XNJlVIKAC0fFLG1bwIH4e4WgPJZr3jPh1XxDRQBeYh_lJQmOC5MEO3izvw-VUEvyG4vnBKHN-7MiI88AmA3xou620v-4xIE0wCEmj3hLcFTh0BKcaa5xQmGNsfwrPPWB9zc2pbxc2tW8MSc9jB1NBuidwQFXNl7HFPWFo-dSfn-H_-5Z74R8VoRjYqohi67TqFfdxNAbKiBLN0CVmN01DLRmoxQMZhZk2YLJSSrySwOc9GK7oKbUbBegPTJ5loSbDy6RMDwMULR_0-r6qWQRRNIQFVtQYUWWN7RcdJ82wW0FNH6qeKuVhswOxS9Av2hjEOgbpaCMKrj88PvOf0Dy0C3RadFSb2cVcdQG4dn-zImJDrdLiiKkcY16ucFibBl370RhSe7Vr8oSs2PPiU606qD2qhxfpzezlJhi_ISdIBljMswUQxAp7X-3uzeiQ5rchkB34vABkHS_eIKBVkSl2T8D2gQxG0TPvWvXxN1nSNth9ufmpDb94GARY_bBbEqHnkTQQAux8dNFThWgaySz8b38R85bvUxAtm3RPM9DNbnGxQEQ_CF)
 
+<details>
+
+<summary>Use Case Diagram Code</summary>
+
+```
+@startuml
+' Force the layout to be portrait
+left to right direction
+
+!define ACTORCOLOR LightBlue
+!define SYSTEMCOLOR LightGreen
+!define USECASECOLOR LightYellow
+
+skinparam style strictuml
+
+skinparam actor {
+  BackgroundColor ACTORCOLOR
+  BorderColor Black
+}
+
+skinparam usecase {
+  BackgroundColor USECASECOLOR
+  BorderColor Black
+}
+
+skinparam rectangle {
+  BackgroundColor SYSTEMCOLOR
+  BorderColor Black
+}
+
+actor Clinician
+actor "Clinical Application" as ClinicalApp
+
+rectangle "Growth Chart" {
+  usecase "Enter Patient Data" as UC1
+  usecase "View Growth Charts" as UC2
+  usecase "Interpret Growth Data" as UC3
+}
+
+rectangle "Clinical Application Functions" {
+  usecase "Data Storage and Retrieval" as UC9
+  usecase "Data Processing" as UC10
+  usecase "API Management" as UC11
+}
+
+rectangle "RCPCH API" {
+  usecase "Growth Chart Calculation" as UC12
+}
+
+Clinician --> UC1
+Clinician --> UC2
+Clinician --> UC3
+
+UC1 --> ClinicalApp
+UC2 --> ClinicalApp
+UC3 --> ClinicalApp
+
+ClinicalApp --> UC9
+ClinicalApp --> UC10
+ClinicalApp --> UC11
+ClinicalApp --> UC12
+
+UC11 ..> UC12 : includes
+@enduml
+```
+</details>
+
 ## Actors
 - **Clinician**: A healthcare professional who interacts with the system to enter patient data, view growth charts, and interpret growth data.
 - **Clinical Application**: A software application that handles the operations related to data storage, processing, and API management.
@@ -32,7 +99,7 @@ The DHCW implementation of the RCPCH (Royal College of Paediatrics and Child Hea
 - **API Management** includes the **Growth Chart Calculation** use case, which is managed by the **RCPCH API**.
 
 
-## Components
+# Components
 
 - The [RCPCH Digital Growth Chart API](https://growth.rcpch.ac.uk/integrator/getting-started/): This API provides growth data according to the UK-WHO growth charts, which are standard in the UK for assessing child growth. The API can return raw centile data or more processed data suitable for direct presentation.
 
@@ -78,8 +145,6 @@ package "External API - RCPCH Digital Growth Chart API" {
 @enduml
 ```
 </details>
-
-## Architecture Overview
 
 # Architecture Overview
 
