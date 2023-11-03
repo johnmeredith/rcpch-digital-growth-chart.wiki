@@ -73,10 +73,6 @@ UC11 ..> UC12 : includes
 ```
 </details>
 
-Certainly! Below is the updated use case overview in Markdown syntax without the use case number references:
-
-```
-
 ## Actors
 - **Clinician**: A healthcare professional who interacts with the system to enter patient data, view growth charts, and interpret growth data.
 - **Clinical Application**: A software application that handles the operations related to data storage, processing, and API management.
@@ -101,9 +97,7 @@ Certainly! Below is the updated use case overview in Markdown syntax without the
 - These interactions invoke the **Clinical Application** actor.
 - The **Clinical Application** is involved with **Data Storage and Retrieval**, **Data Processing**, and **API Management**.
 - **API Management** includes the specialised task of **Growth Chart Calculation**, which is managed by the **RCPCH API**.
-```
 
-This markdown overview provides a streamlined version of the system's actors and use cases without the explicit numbering, simplifying the document and focusing on the actions themselves.
 # Architecture Overview
 
 ## Components
