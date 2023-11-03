@@ -75,8 +75,7 @@ UC11 ..> UC12 : includes
 
 Certainly! Below is the updated use case overview in Markdown syntax without the use case number references:
 
-```markdown
-# Digital Child Growth Chart Application - Use Case Overview
+```
 
 ## Actors
 - **Clinician**: A healthcare professional who interacts with the system to enter patient data, view growth charts, and interpret growth data.
