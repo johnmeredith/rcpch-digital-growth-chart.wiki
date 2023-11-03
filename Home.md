@@ -161,6 +161,7 @@ package "External API - RCPCH Digital Growth Chart API" {
 ### External API
 - **RCPCH Digital Growth Chart API**: This API handles the receipt of patient data and chart coordinate requests, returning the necessary data to plot growth charts. The [RCPCH Digital Growth Chart API](https://growth.rcpch.ac.uk/integrator/getting-started/) calculates growth data to be plotted as growth charts to the UK-WHO specification, which are standard in the UK for assessing physical child development. The API can return raw centile data or more processed data suitable for direct presentation, and can be adapted for calculations for children diagnosed with Turner's Syndrome or Down's Syndrome.
 
+This component also supports secure access authentication to Clinical Data Engine to store/retrieve growth chart observations and calculations.
 
 ## Technical Considerations
 During the growth chart calculation process, no patient identifiers are required, which helps in maintaining patient confidentiality. However, despite the lack of sensitive patient identifiers, the use of HTTPS is recommended to provide an additional layer of security, ensuring that all data transmissions are encrypted and safeguarded against potential interception or unauthorised access.
@@ -191,7 +192,7 @@ Overall, this architecture supports an open, patient-centric approach to managin
 
 ## Sequence
 
-![Sequence](https://www.plantuml.com/plantuml/svg/XPJDRfmm58NtFCLHLkqYBy2Y2Z_J9j8qGudo01RSC5OPczgN4Dw-nYEFwieeAoJETuxlkKOyM1Q6vykOJUufEpa9nRYhHgba9qQyFjr1M5InNCvMAh8MHpt83aUnai6NydZywkaofej93aGecYVy54eCT2757YnYiAsQwd7ZlDZ6OYrOeEWwiZOSU9lIQmSrI4LeZFvOhtFKSOAUI1qUMxoibkdYYLEMLRZ_XZ9tTYQ3Hh0anJunApUfpl5h9hEwO7gNUhRmOrw9UYDEELfY8-cTaf0OEVKUXmzfsMO0SCBzTfGFcerAuPvpvrsdVPrwmGItSYoIpxk64l_oKRrz8usMyAm_6zfd5pbUIFLufYLAzqIn4MsExzeimkn0hUzKtBh_C7hXSnIIxkpI0XpthGCRvEei3AFIbqbRoL8hpuRB-uIDBwZeVYkzZDGF58pwRTzBgi_qn6ZfpqoMRuGslLJE76zodqfjCz1lsgGSYTMcgRq59_2jJlYacb5pL7nJd5GvoP0bzP_wuCpRZ-Ol)
+![Sequence](https://www.planttext.com/api/plantuml/svg/fPJ1Sfim48RlFCLEJlOXB-139o3SnZDkJCda0HJOE9h14f4MEtxxhcIm4QNDeLpCMD-_--ylYGT7qb9tQ9AMVrMbMga9xaIZjAfa0o-REv0EHBoSTKvfT0wsPgygsCepMbXas-qoq5bCfwtQ8q9QRE2dr7AF1zGKm3G6Ir68Hy-5nJ9Up2L9IAlAj_Mb5fNK9fYyDCrZtBIeruybF9yTuI4GkoGHSFyDiXMiDR7ZGf9YA-1B9vbVobVmgqDxXiBYKPcENGHFWSWziLj1YMGL7d4MaWtD_G_hJ-N89S3F3kulhRXGP_KD_s7DYTv1lFCWbseUpmFEfb_QMX82nmmdnTnLTqKpYCYYCJH1HqwnSGXFvYktGyt2cf3z4vvWz-hG7gKYeoVDqnK8YxvvD4ml8CK2OGwjSSg_1rtQ1pyC6pAU1kLQezdkehg9D_Lob4_QQz8XhIGozOow3jR7UmvlneAGJTKrChPJhk2xiITfwzjyvT2dtxP-m51efiZyddaB8s60evWvdLU-M-683sExB_CTzV-lV7kxvcrIVbIIWqnCIwpvwD3HbJ2sLfh5iTb_KzEi1phiownYkWb_hJiV_v-u7-TwnFrzYGPVNEv4YR8Y26TFy-5PUWLBXByLwFnn6gkI1oxAdzJV)
 
 <details>
 <summary>Diagram code</summary>
@@ -202,24 +203,35 @@ participant "Clinical UI" as C
 participant "Business Logic Layer (BLL)" as B
 participant "Apigee API Management" as A
 participant "RCPCH API" as R
-participant "Data Access Layer (Clinical Data Engine Proxy)" as D
+participant "Data Access API (canonical)" as D
 participant "openEHR System" as O
 
 C -> B: Enter Patient Data
 B -> D: Query Previous RCPCH Data
 D -> O: Retrieve Previous RCPCH Data
 alt Previous RCPCH Data Exists
-    O --> D: Return Previous RCPCH Data
-    D --> B: Update BLL with Previous RCPCH Data
-    B -> B: Update Patient Data with Previous RCPCH Data
+    O --> D: Return Previous Growth Chart Data
+    D --> B: Update BLL with Previous Data
+    B -> B: Update Plot with Previous RCPCH Data
 else No Previous RCPCH Data Exists
-    B -> A: Send New Patient Data
-    A -> R: Forward New Patient Data
-    R --> A: Return Growth Data
+    B -> B: Process New Observaiton Data
+    B -> A: Create Growth Chart Observation Composition
+    A -> D: 
+    D -> O: 
+    O --> D: Response (compositionId)
+    D --> A: 
+    A --> B: 
+
+    B -> A: Send New Patient Data for Calculation
+    A -> R: Forward Data
+    R --> A: Return Growth Data Calculation
     A --> B: Update BLL with New Growth Data
-    B -> D: Update Growth Chart Composition
-    D -> O: Update Growth Chart Composition
-    O --> D: Acknowledge Update of Growth Chart Composition
+    
+    B -> B: Combine API Responses
+    B -> A: Create Growth Chart Calculation Composition
+    A -> D: 
+    D -> O: 
+    O --> D: Response Update of Growth Chart Composition
 end
 opt Request Chart Coordinates
     B -> A: Request Chart Coordinates
@@ -227,7 +239,7 @@ opt Request Chart Coordinates
     R --> A: Return Chart Coordinates
     A --> B: Update BLL with Chart Coordinates
 end
-B -> B: Plot Growth Chart
+B -> B: Plot Growth Chart (RCPCH React component)
 B --> C: Present Growth Chart
 @enduml
 ```
