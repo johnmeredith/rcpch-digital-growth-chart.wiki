@@ -165,7 +165,7 @@ package "External API - RCPCH Digital Growth Chart API" {
 - **RCPCH Digital Growth Chart API**: This API handles the receipt of patient data and chart coordinate requests, returning the necessary data to plot growth charts. The [RCPCH Digital Growth Chart API](https://growth.rcpch.ac.uk/integrator/getting-started/) calculates growth data to be plotted as growth charts to the UK-WHO specification, which are standard in the UK for assessing physical child development. The API can return raw centile data or more processed data suitable for direct presentation, and can be adapted for calculations for children diagnosed with Turner's Syndrome or Down's Syndrome.
 
 
-## Security Note
+## Technical Considerations
 During the growth chart calculation process, no patient identifiers are required, which helps in maintaining patient confidentiality. However, despite the lack of sensitive patient identifiers, the use of HTTPS is recommended to provide an additional layer of security, ensuring that all data transmissions are encrypted and safeguarded against potential interception or unauthorised access.
 
 **Security Considerations:**
