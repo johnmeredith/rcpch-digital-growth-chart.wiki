@@ -143,9 +143,6 @@ package "External API - RCPCH Digital Growth Chart API" {
 ```
 </details>
 
-
-## Components
-
 ### Presentation Layer
 - **Clinical UI**: The user interface utilised by clinicians to input patient data. Once the Business Logic Layer processes this data and plots the growth chart, the Clinical UI presents the plotted growth chart back to the clinician.
 
