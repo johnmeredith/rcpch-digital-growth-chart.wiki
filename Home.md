@@ -100,11 +100,9 @@ UC11 ..> UC12 : includes
 
 # Architecture Overview
 
+This architecture leverages an open platform approach, implementing data persistence in the openEHR system and using the RCPCH Digital Growth Chart API for growth data calculation and the provided React based charting component. This combination enables the creation of a growth chart based on either previous or augmented patient data, fostering interoperability with open, standards based APIs.
+
 ## Components
-
-- The [RCPCH Digital Growth Chart API](https://growth.rcpch.ac.uk/integrator/getting-started/): This API provides growth data according to the UK-WHO growth charts, which are standard in the UK for assessing child growth. The API can return raw centile data or more processed data suitable for direct presentation.
-
-- openEHR: This is a standard for the representation, storage, retrieval, and exchange of health data in electronic health records (EHRs). openEHR offers a patient-centric approach, supporting the management of EHRs in a distributed, interoperable way.
 
 ![Component Diagram](https://www.plantuml.com/plantuml/svg/ZPDFJy904CNl_HIJdk3GSETW-0CHaffKZ2V3OR8ToqQwMtUt8Z5yTsTRAbOeU2Epx_rcvdKOMOV6bVasA52yOKOG9eOiAOTEQWKnxic4y1K0l4otKac1MtXUhg4gRDWBBNrIKzR-UL9QgSXQY7KcHOs2tYIE-_xvZ1WPcMrST7UL2qCeBTbpSwftYhtNchANWQaT618aFyX2YWvlJFhliJow9Ww4rYQL2XqFUWXEoOwJ9JoWujyv4rhPZWkP4K5RSIl5Pkik-_d2XjvBiguzrWmTmbW8RjBWVxAjtkOgun7wzQW0GkU5LjoWRVNDUmALhfoiHWiDn-jg2gl-GdH1QhvOmTFUEiehtx7anxo8W8YtRdn321zBCfBtGvL2MQJeZXyt3BgYQQAxZ1_2gpOxDEclo4w1pJyT6SNfU6a4gsaoNS1CPj9nxTxedTj0VImiE7xWww9rzmsS3l0Me-E-3y68g_mN_mO0)
 
@@ -145,44 +143,30 @@ package "External API - RCPCH Digital Growth Chart API" {
 ```
 </details>
 
-### 1. Presentation Layer
-- **Components**:
-  - **Clinical UI**: Interface for clinicians to input and view patient data and growth charts.
-  - **Chart Presentation Package**: Implements the RCPCH API's React component for rendering accurate growth charts.
-  - **Business Logic Layer (BLL)**: Handles the processing of patient data, interfaces with other layers for data retrieval and updates, and manages chart plotting logistics.
-- **Function**: Manages user interaction, data processing, and visualisation of growth charts.
 
-### 2. API Management Layer - Apigee API Management
-- **Role**: Acts as an API gateway.
-- **Function**: Manages and secures the flow of data between the BLL and RCPCH API.
+## Components
 
-### 3. Data Access Layer - Clinical Data Engine API
-- **Function**: Serves as the interface to the openEHR system.
-- **Tasks**: Responsible for retrieving and updating RCPCH data in the openEHR system based on requests from BLL.
+### Presentation Layer
+- **Clinical UI**: The user interface utilised by clinicians to input patient data. Once the Business Logic Layer processes this data and plots the growth chart, the Clinical UI presents the plotted growth chart back to the clinician.
 
-### 4. Data Layer - openEHR System
-- **Purpose**: Functions as the central data repository, storing detailed patient growth records.
-- **Operation**: Handles data storage and retrieval operations directed by the Clinical Data Engine API.
+- **Chart Presentation Package**: This package leverages the RCPCH API's reference implementation to ensure that growth charts adhere to clinical safety and usability standards.
 
-### 5. External API - RCPCH Digital Growth Chart API
-- **Functionality**: Processes requests for patient data and calculates growth chart coordinates.
-- **Interaction**: Exchanges data with the Apigee API Management, acting as an external computation and data service.
+- **Business Logic Layer (BLL)**: This layer handles the processing of patient data, querying for existing data via the Clinical Data Engine API, and manages the interaction with the RCPCH API to obtain chart coordinates for plotting.
 
-## System Workflow:
-1. **Data Input**: Clinicians enter patient data into the Clinical UI.
-2. **Data Processing**: The BLL processes this input, potentially requesting existing patient data from the openEHR system via the Clinical Data Engine API.
-3. **Chart Calculation**: BLL requests growth chart details from the RCPCH API through Apigee API Management.
-4. **Data Management**: New or updated patient data is persisted in the openEHR system via the Clinical Data Engine API.
-5. **Visualisation**: Growth charts, processed and calculated, are displayed back in the Clinical UI.
+### API Management Layer
+- **Apigee API Management**: This API gateway facilitates communication between the BLL and the RCPCH API, managing the forwarding of patient data and requests for growth chart coordinates.
 
-## Considerations for Implementation:
-- **Security and Compliance**: Strict adherence to healthcare regulations and data security standards.
-- **Scalability and Reliability**: The architecture should support scaling up for handling larger datasets and ensure high availability.
-- **User Experience**: The Clinical UI should be intuitive, aiding clinicians in their tasks with minimal complexity.
-- **Data Integrity and Accuracy**: Essential in healthcare applications for making informed decisions.
+### Data Access Layer (Clinical Data Engine)
+- **Clinical Data Engine API**: It interacts with the openEHR system to query and retrieve any existing RCPCH data, or to persist new patient data as required.
 
-This architecture leverages an open approach, implementing data persistence in the openEHR system and using the RCPCH Digital Growth Chart API for growth data calculation. This combination enables the creation of a growth chart based on either previous or augmented patient data, fostering interoperability with open, standards based APIs.
+- **openEHR System**: The primary data repository within this design that stores patient growth data and responds to requests from the Clinical Data Engine API. This is a standards based component to enable the representation, storage, retrieval, and exchange of health data within this design. openEHR offers a patient-centric approach, supporting the management of EHRs in a distributed, interoperable way. Previously published data models (archetypes) are used or augmented as required.
 
+### External API
+- **RCPCH Digital Growth Chart API**: This API handles the receipt of patient data and chart coordinate requests, returning the necessary data to plot growth charts. The [RCPCH Digital Growth Chart API](https://growth.rcpch.ac.uk/integrator/getting-started/) calculates growth data to be plotted as growth charts to the UK-WHO specification, which are standard in the UK for assessing physical child development. The API can return raw centile data or more processed data suitable for direct presentation, and can be adapted for calculations for children diagnosed with Turner's Syndrome or Down's Syndrome.
+
+
+## Security Note
+During the growth chart calculation process, no patient identifiers are required, which helps in maintaining patient confidentiality. However, despite the lack of sensitive patient identifiers, the use of HTTPS is recommended to provide an additional layer of security, ensuring that all data transmissions are encrypted and safeguarded against potential interception or unauthorised access.
 
 **Security Considerations:**
 
@@ -200,7 +184,11 @@ NOTE: Add some detail on the number of records over time.
 
 **Interoperability Considerations:**
 
-Interoperability is a key requirement in health IT systems. By using openEHR and the RCPCH API, the system should be highly interoperable. However, care should be taken to ensure data is correctly mapped between the two systems and that any data transformations maintain the meaning and context of the original data. This is the responsibility of the Business Logic Layer that may be encapsulated within an application (e.g. WCP). Implementor's guidance will be included with the openEHR template to aid this, and ensure where reference master data or other terminology is required, the transformation from the UI to the persistence API is consistent.
+Interoperability is a key requirement. By using openEHR and the RCPCH API, the system should be highly interoperable. However, care should be taken to ensure data is correctly mapped between the two systems and that any data transformations maintain the meaning and context of the original data. This is the responsibility of the Business Logic Layer that may be encapsulated within an application (e.g. WCP). Implementor's guidance will be included with the openEHR template to aid this, and ensure where reference master data or other terminology is required, the transformation from the UI to the persistence API is consistent.
+
+The generic representation of the Clinical UI within the design indicates the composable nature of the components used. In the first instance, this will be represented by Welsh Clinical Portal (WCP). By routing API messages via API Management component (Apigee), other systems that support this use case are considered.
+
+To aide further reuse of this data, a subset of the observation based data will in due course be made available alongside other CDE persisted data to the Care Data Repository (CDR). At this time, there is no representation of this data in HL7 FHIR either for messageing or persistence. 
 
 Overall, this architecture supports an open, patient-centric approach to managing child growth data, making it accessible and understandable.
 
