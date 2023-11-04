@@ -248,3 +248,12 @@ B --> C: Present Growth Chart
 **Notes**
 
 Centile chart coordinates will rarely change. Therefore it is anticipated that consuming applications will cache this locally. There is also the potential for the coordinates to be included as part of the openEHR archetype per plot / protocol.
+
+# Physical Architecture
+
+[ Clinicians' Devices ] -- HTTPS / VPN -- [ Web Server (Welsh Clinical Portal) ]
+                                                                      |
+                                                          [ Apigee API Management ]
+                                                                      |
+                           [ Better Care Platform (Clinical Data Engine) ] -- [ RCPCH API ]
+
